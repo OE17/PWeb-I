@@ -1,0 +1,185 @@
+.buybox {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.buybox__name {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--dark-gray);
+  line-height: 1.2;
+}
+
+.buybox__reference {
+  font-size: 12px;
+  color: var(--light-gray);
+  letter-spacing: 0.5px;
+}
+
+/* Rating */
+.buybox__rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.buybox__stars {
+  display: flex;
+  gap: 2px;
+}
+
+.buybox__star {
+  flex-shrink: 0;
+}
+
+.buybox__rating-count {
+  font-size: 13px;
+  color: var(--light-gray);
+}
+
+/* Prices */
+.buybox__prices {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.buybox__price--original {
+  font-size: 16px;
+  color: var(--light-gray);
+  text-decoration: line-through;
+}
+
+.buybox__price--discount {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--dark-gray);
+}
+
+/* Description */
+.buybox__description {
+  font-size: 14px;
+  color: var(--dark-gray-3);
+  line-height: 1.7;
+}
+
+/* Options */
+.buybox__options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* Quantity selector */
+.buybox__quantity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buybox__quantity-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark-gray-2);
+}
+
+.buybox__quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--light-gray-2);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  width: fit-content;
+}
+
+.buybox__quantity-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark-gray-3);
+  background: var(--light-gray-3);
+  transition: all var(--transition-fast);
+}
+
+.buybox__quantity-btn:hover:not(:disabled) {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.buybox__quantity-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.buybox__quantity-value {
+  width: 48px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark-gray);
+}
+
+/* Buy Button — 3D press effect */
+.buybox__buy-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, #F6AA1C, #e59a10);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+  transform: perspective(600px) rotateX(0deg);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 12px rgba(246, 170, 28, 0.25);
+}
+
+.buybox__buy-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transition: left 0.5s ease;
+}
+
+.buybox__buy-btn:hover::before {
+  left: 120%;
+}
+
+.buybox__buy-btn:hover {
+  transform: perspective(600px) rotateX(-2deg) translateY(-3px);
+  box-shadow: 0 8px 30px rgba(246, 170, 28, 0.45);
+}
+
+.buybox__buy-btn:active {
+  transform: perspective(600px) rotateX(2deg) translateY(0px) scale(0.98);
+  box-shadow: 0 2px 8px rgba(246, 170, 28, 0.3);
+}
+
+@media (max-width: 768px) {
+  .buybox__name {
+    font-size: 24px;
+  }
+
+  .buybox__price--discount {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,121 @@
+.footer {
+  background: var(--dark-gray);
+  color: var(--white);
+  padding-top: 60px;
+}
+
+.footer__container {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+/* Brand column */
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer__description {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--light-gray-2);
+  max-width: 300px;
+}
+
+.footer__socials {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  transform: perspective(400px) rotateY(0deg);
+}
+
+.footer__social-link:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: perspective(400px) rotateY(15deg) translateY(-3px);
+  box-shadow: 0 4px 16px rgba(201, 32, 113, 0.3);
+}
+
+/* Links columns */
+.footer__links-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+.footer__links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer__link {
+  font-size: 14px;
+  color: var(--light-gray-2);
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  display: inline-block;
+}
+
+.footer__link:hover {
+  color: var(--primary);
+  transform: translateX(4px);
+}
+
+/* Bottom / Copyright */
+.footer__bottom {
+  margin-top: 40px;
+  padding-bottom: 30px;
+}
+
+.footer__divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+}
+
+.footer__copyright {
+  font-size: 13px;
+  color: var(--light-gray);
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .footer__container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer__container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .footer__description {
+    max-width: 100%;
+  }
+
+  .footer__socials {
+    justify-content: center;
+  }
+
+  .footer__links-list {
+    align-items: center;
+  }
+}

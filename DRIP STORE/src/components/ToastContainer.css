@@ -1,0 +1,112 @@
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 380px;
+  perspective: 800px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  animation: toastEnter3D 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.toast--success {
+  background: linear-gradient(135deg, rgba(82, 202, 118, 0.95), rgba(61, 168, 93, 0.95));
+}
+
+.toast--error {
+  background: linear-gradient(135deg, rgba(238, 66, 102, 0.95), rgba(201, 50, 78, 0.95));
+}
+
+.toast--warning {
+  background: linear-gradient(135deg, rgba(246, 170, 28, 0.95), rgba(217, 147, 21, 0.95));
+}
+
+.toast--info {
+  background: linear-gradient(135deg, rgba(181, 182, 242, 0.95), rgba(143, 144, 212, 0.95));
+}
+
+.toast__icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  animation: toastIconPop 0.4s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both;
+}
+
+.toast__message {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.toast__close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 2px;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.toast__close:hover {
+  color: var(--white);
+  transform: rotate(90deg);
+}
+
+/* 3D entrance — slides in and rotates */
+@keyframes toastEnter3D {
+  from {
+    transform: translate3d(120%, 0, -50px) rotateY(-15deg);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+/* Icon pop */
+@keyframes toastIconPop {
+  from {
+    transform: scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .toast-container {
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none !important;
+    opacity: 1;
+  }
+  .toast__icon {
+    animation: none !important;
+  }
+}
