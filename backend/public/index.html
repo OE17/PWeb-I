@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Store - API Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="container">
+        <header class="glass-panel text-center">
+            <h1>Digital Store API Dashboard</h1>
+            <p>Gerencie autenticação, produtos e interaja visualmente com o backend.</p>
+        </header>
+
+        <main class="grid-layout">
+            <!-- Autenticação -->
+            <section class="glass-panel auth-section">
+                <h2>🔐 Autenticação</h2>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="loginTab">Login</button>
+                    <button class="tab-btn" data-tab="registerTab">Cadastrar</button>
+                </div>
+
+                <div id="loginTab" class="tab-content active">
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" required placeholder="admin@store.com">
+                        </div>
+                        <div class="input-group">
+                            <label>Senha</label>
+                            <input type="password" id="loginPassword" required placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn primary-btn">Entrar</button>
+                    </form>
+                </div>
+
+                <div id="registerTab" class="tab-content">
+                    <form id="registerForm">
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>Nome</label>
+                                <input type="text" id="regFirstname" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Sobrenome</label>
+                                <input type="text" id="regSurname" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="regEmail" required>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>Senha</label>
+                                <input type="password" id="regPassword" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Confirmar Senha</label>
+                                <input type="password" id="regConfirm" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn primary-btn">Criar Conta</button>
+                    </form>
+                </div>
+
+                <div class="token-display hidden" id="tokenDisplay">
+                    <span>Logado! Token:</span>
+                    <input type="text" id="bearerToken" readonly>
+                    <button id="logoutBtn" class="btn danger-btn">Sair</button>
+                </div>
+            </section>
+
+            <!-- Ações Rápidas (Pós Logado) -->
+            <section class="glass-panel action-section">
+                <h2>📦 Listagem</h2>
+                <div class="actions-grid">
+                    <button class="btn secondary-btn" id="btnLoadProducts">📥 Carregar Produtos</button>
+                    <button class="btn secondary-btn" id="btnLoadCategories">📥 Carregar Categorias</button>
+                </div>
+
+                <!-- Lista de Produtos/Categorias -->
+                <div class="results-container" id="resultsContainer">
+                    <div class="placeholder">Clique nas ações acima para carregar dados do banco.</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Painel de Inserção (Apenas Logado) -->
+        <section class="glass-panel admin-section hidden" id="adminForms" style="margin-top: 2rem;">
+            <h2>⚙️ Painel de Cadastro (Admin)</h2>
+            
+            <div class="admin-grid">
+                <!-- Form Categoria -->
+                <div class="form-panel">
+                    <h3>🏷️ Nova Categoria</h3>
+                    <form id="formCategory">
+                        <div class="input-group">
+                            <label>Nome da Categoria</label>
+                            <input type="text" id="catName" required placeholder="Ex: Tênis Esportivo">
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="catMenu" checked>
+                            <label for="catMenu">Exibir no menu principal?</label>
+                        </div>
+                        <button type="submit" class="btn accent-btn">Criar Categoria</button>
+                    </form>
+                </div>
+
+                <!-- Form Produto -->
+                <div class="form-panel">
+                    <h3>🛍️ Novo Produto</h3>
+                    <form id="formProduct">
+                        <div class="input-group">
+                            <label>Nome do Produto</label>
+                            <input type="text" id="prodName" required placeholder="Ex: Nike Air Max">
+                        </div>
+                        <div class="input-group">
+                            <label>Descrição do Produto</label>
+                            <textarea id="prodDesc" rows="3" placeholder="Insira os detalhes e materiais do produto..."></textarea>
+                        </div>
+                        
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>Preço Normal (R$)</label>
+                                <input type="number" step="0.01" id="prodPrice" required placeholder="299.90">
+                            </div>
+                            <div class="input-group">
+                                <label>Preço c/ Desconto (R$)</label>
+                                <input type="number" step="0.01" id="prodPriceDiscount" required placeholder="249.90">
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>IDs de Categorias</label>
+                                <input type="text" id="prodCats" placeholder="Ex: 1, 2, 3">
+                            </div>
+                            <div class="input-group">
+                                <label>Estoque Atual</label>
+                                <input type="number" id="prodStock" value="10" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn accent-btn">Criar Produto Completo</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
