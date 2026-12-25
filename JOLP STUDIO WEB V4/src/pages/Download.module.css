@@ -1,0 +1,253 @@
+.download {
+  background-color: var(--color-bg);
+  min-height: calc(100dvh - 82px);
+  padding: var(--spacing-xl) var(--spacing-md);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+}
+
+.container {
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  animation: fadeIn 0.8s ease-out both;
+}
+
+.characterSection {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(0.85rem, 2.5vw, 2.25rem);
+  margin-bottom: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+}
+
+.characterImage {
+  width: clamp(84px, 22vw, 260px);
+  height: auto;
+  flex-shrink: 0;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateY(5deg);
+  transition: transform 0.5s ease;
+  animation: characterFloat 3s ease-in-out infinite;
+}
+
+.characterImage:hover {
+  transform: perspective(1000px) rotateY(0deg);
+}
+
+@keyframes characterFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotateY(5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateY(5deg);
+  }
+}
+
+.messageBox {
+  position: relative;
+  flex: 0 1 480px;
+  min-width: 0;
+  margin-top: clamp(0.25rem, 2.5vw, 1.75rem);
+  margin-left: 10px;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateY(-5deg);
+  transition: transform 0.5s ease;
+}
+
+.messageBox:hover {
+  transform: perspective(1000px) rotateY(0deg);
+}
+
+.messageContent {
+  background-color: var(--color-surface);
+  padding: clamp(0.75rem, 2.2vw, 1.6rem) clamp(0.9rem, 2.5vw, 1.85rem);
+  border-radius: 18px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(246, 255, 0, 0.45);
+}
+
+.messageContent::before,
+.messageContent::after {
+  content: '';
+  position: absolute;
+  top: clamp(16px, 28%, 34px);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.messageContent::before {
+  left: -18px;
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+  border-right: 18px solid rgba(246, 255, 0, 0.45);
+}
+
+.messageContent::after {
+  left: -15px;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-right: 16px solid var(--color-surface);
+}
+
+.messageContent p {
+  font-size: clamp(0.9rem, 0.8rem + 0.55vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.downloadBox {
+  background-color: var(--color-surface);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateY(5deg);
+  transition: transform 0.5s ease;
+}
+
+.downloadBox:hover {
+  transform: perspective(1000px) rotateY(0deg);
+}
+
+.platformTabs {
+  display: flex;
+  background-color: var(--color-surface-elevated);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.platformTab {
+  flex: 1;
+  position: relative;
+  padding: clamp(0.65rem, 1.5vw, 1.15rem) var(--spacing-xs);
+  font-size: var(--font-size-base);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.platformTab:hover {
+  background-color: rgba(246, 255, 0, 0.1);
+}
+
+.platformTab[aria-selected='true'] {
+  color: var(--color-accent);
+  background-color: rgba(246, 255, 0, 0.05);
+}
+
+.platformTab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--color-accent);
+}
+
+.downloadLinks {
+  padding: var(--spacing-lg);
+  min-height: 180px;
+}
+
+.downloadLink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: #fff;
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-base);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.downloadLink:hover {
+  background-color: rgba(246, 255, 0, 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.downloadIcon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.downloadLink:hover .downloadIcon {
+  transform: translateY(3px);
+}
+
+.comingSoon {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: var(--spacing-lg) 0;
+}
+
+@media (max-width: 640px) {
+  .messageBox,
+  .downloadBox {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .downloadLink {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .downloadIcon {
+    align-self: flex-end;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .characterImage:hover {
+    transform: perspective(1000px) rotateY(5deg);
+  }
+
+  .messageBox:hover {
+    transform: perspective(1000px) rotateY(-5deg);
+  }
+
+  .downloadBox:hover {
+    transform: perspective(1000px) rotateY(5deg);
+  }
+
+  .platformTab:hover {
+    background-color: transparent;
+  }
+
+  .downloadLink:hover,
+  .downloadLink:hover .downloadIcon {
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
